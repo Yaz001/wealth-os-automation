@@ -1,0 +1,36 @@
+name: WEALTH OS public-data collection
+# No cron is installed until the authorized manual test has passed and its evidence is reviewed.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: wealth-os-public-data
+  cancel-in-progress: false
+jobs:
+  collect:
+    # Admission happens before allocating a runner. No paid/unknown allowance fallback.
+    if: >-
+      github.ref == 'refs/heads/main' && github.run_attempt == 1 &&
+      vars.WEALTH_FREE_ACTIONS_CONFIRMED == 'true' &&
+      vars.WEALTH_ZERO_SPENDING_CONFIRMED == 'true' &&
+      vars.WEALTH_SITE_AUTH_CONFIGURED == 'true' &&
+      github.run_number >= fromJSON(vars.WEALTH_RUN_NUMBER_START || '1') &&
+      github.run_number <= fromJSON(vars.WEALTH_RUN_NUMBER_CEILING || '0')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Check out reviewed integration source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify access, enforce budgets and collect public data
+        env:
+          WEALTH_SITE_SERVICE_TOKEN: ${{ secrets.WEALTH_SITE_SERVICE_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          WEALTH_BUDGET_MONTH: ${{ vars.WEALTH_BUDGET_MONTH }}
+          WEALTH_RESERVED_FREE_MINUTES: ${{ vars.WEALTH_RESERVED_FREE_MINUTES }}
+          WEALTH_RUN_NUMBER_START: ${{ vars.WEALTH_RUN_NUMBER_START }}
+          WEALTH_RUN_NUMBER_CEILING: ${{ vars.WEALTH_RUN_NUMBER_CEILING }}
+        run: python3 automation/run.py
