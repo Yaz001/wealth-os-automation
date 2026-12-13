@@ -1,4 +1,21 @@
-# WEALTH OS independent public-data collector
+# WEALTH OS — Automation
+
+A Python-based public economic data collector prepared for guarded GitHub Actions execution.
+
+## Repository map
+
+| Path | Purpose |
+| --- | --- |
+| `automation/run.py` | Guarded runner and service verification |
+| `automation/schedule_plan.py` | Finite schedule planning |
+| `scripts/public-collector.py` | Public-data collector |
+| `.github/workflows/wealth-os.yml` | Actions workflow |
+| `tests/test_automation.py` | Fixture-based verification |
+
+## Operational documentation
+
+The existing activation requirements, budget controls and verification status are retained below. This documentation update does not activate a workflow or schedule.
+
 
 Status: prepared, **not scheduled or operationally verified**. The private Site and its database remain authoritative. Existing ChatGPT automation `Automation_a8672257fd0c81918792c92c0c5e3841` stays paused.
 
