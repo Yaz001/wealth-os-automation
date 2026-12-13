@@ -1,11 +1,12 @@
 """Deterministic GitHub runner. Public Site service access only; never owner identity/vault/LLM."""
 import datetime as dt,hashlib,importlib.util,json,os,pathlib,sys,time,urllib.request
 ROOT=pathlib.Path(__file__).resolve().parents[1]
-SITE='https://example.invalid'
+SITE=os.environ.get('WEALTH_SITE_URL', '').rstrip('/')
 REPO='Yaz001/wealth-os-automation'
 class NoRedirect(urllib.request.HTTPRedirectHandler):
  def redirect_request(self,*a,**kw):raise ValueError('Redirect refused')
 def request(url,headers):
+ if not SITE.startswith("https://") or any(c in SITE for c in ["@", "?", "#"]):raise ValueError("Configure an HTTPS service origin")
  if not url.startswith((SITE+'/api/service/public-macro/','https://api.github.com/repos/'+REPO+'/')):raise ValueError('Fixed destination required')
  with urllib.request.build_opener(NoRedirect()).open(urllib.request.Request(url,headers=headers),timeout=20) as r:
   raw=r.read(500001)

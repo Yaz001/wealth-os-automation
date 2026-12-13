@@ -1,8 +1,8 @@
 """Credential-free BLS collection; private Sites access comes from supported native service access.
 Never accepts portfolio data or arbitrary destination/source URLs. Secrets: bounded stdin only.
 """
-import sys,json,urllib.parse,urllib.request,urllib.error,hashlib,datetime,time,socket,ssl,argparse,pathlib
-SITE='https://example.invalid';SOURCE='https://api.bls.gov/publicAPI/v1/timeseries/data/';SERIES=['CUSR0000SA0','CUSR0000SA0L1E','LNS14000000']
+import os,sys,json,urllib.parse,urllib.request,urllib.error,hashlib,datetime,time,socket,ssl,argparse,pathlib
+SITE=os.environ.get('WEALTH_SITE_URL', '').rstrip('/');SOURCE='https://api.bls.gov/publicAPI/v1/timeseries/data/';SERIES=['CUSR0000SA0','CUSR0000SA0L1E','LNS14000000']
 class NoRedirect(urllib.request.HTTPRedirectHandler):
  def redirect_request(self,*args,**kwargs):raise ValueError('Redirect refused')
 def retrieve(url,body=None,headers=None,limit=600000,opener=None):
@@ -13,6 +13,7 @@ def retrieve(url,body=None,headers=None,limit=600000,opener=None):
   return raw
 
 def run(token,opener=None,evidence_dir=None):
+ if not SITE.startswith("https://") or any(c in SITE for c in ["@", "?", "#"]):raise ValueError("Configure an HTTPS service origin")
  if not isinstance(token,str) or not token or len(token)>16000:raise ValueError('Supported private service access required')
  headers={'OAI-Sites-Authorization':'Bearer '+token,'X-Wealth-Request':'1','Content-Type':'application/json','User-Agent':'WEALTH-OS-Public-Collector/1.0'}
  def call(path,body=None):return json.loads(retrieve(SITE+'/api/service/public-macro'+path,body,headers,limit=4000000,opener=opener))

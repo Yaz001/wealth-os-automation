@@ -2,7 +2,9 @@ import contextlib,datetime as dt,importlib.util,io,json,pathlib,types,unittest
 from unittest.mock import patch
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 def module(name):
- s=importlib.util.spec_from_file_location(name,ROOT/'automation'/(name+'.py'));m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
+ s=importlib.util.spec_from_file_location(name,ROOT/'automation'/(name+'.py'));m=importlib.util.module_from_spec(s);s.loader.exec_module(m);
+ if name=='run':m.SITE='https://example.invalid'
+ return m
 class Tests(unittest.TestCase):
  def test_clock_event_dates_only(self):
   p=module('schedule_plan');r=p.plan([{'id':'gdp','titleEn':'GDP (Third Estimate)','scheduledAt':'2026-12-23T13:30:00Z','source':'https://www.bea.gov/news/schedule'},{'id':'duplicate','titleEn':'Personal Income and Outlays','scheduledAt':'2026-12-23T13:30:00Z'},{'id':'unknown','titleEn':'Employment Situation','scheduledAt':None}],'2026-12-20','2026-12-31');self.assertEqual(len(r['primary']),12);self.assertIn('T03:00:00',r['primary'][0]['utc']);self.assertEqual(len(r['secondary']),1);self.assertIn('T13:45:00',r['secondary'][0]['utc']);self.assertFalse(r['scheduleEnabled']);self.assertEqual(len(r['unassigned']),1)

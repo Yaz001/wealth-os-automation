@@ -27,6 +27,7 @@ jobs:
           persist-credentials: false
       - name: Verify access, enforce budgets and collect public data
         env:
+          WEALTH_SITE_URL: ${{ vars.WEALTH_SITE_URL }}
           WEALTH_SITE_SERVICE_TOKEN: ${{ secrets.WEALTH_SITE_SERVICE_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
           WEALTH_BUDGET_MONTH: ${{ vars.WEALTH_BUDGET_MONTH }}
