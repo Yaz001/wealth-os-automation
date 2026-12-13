@@ -60,3 +60,7 @@ BLS requests use the existing current/previous-year revision overlap, at most on
 ## Verification
 
 Run `python3 -m unittest discover -s tests -v`. Tests are isolated fixtures, not actual GitHub/Sites/provider execution. `scripts/public-collector.py` is copied unchanged from hosted checkpoint11.14 source `d764111ed811e4276cb1942020a87b875269b338`. Existing application deployment remains `appgdep_6b1ad5455ac8819184d421e3ca2a70f2`; no Site deployment, database migration, owner preference or provider change is required by this prepared repository.
+
+## File review
+
+[Source review and verification](docs/REVIEW.md) · [File inventory](docs/FILES.md)
