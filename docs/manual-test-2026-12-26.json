@@ -1,0 +1,52 @@
+{
+  "workflowRunId": 51988597605,
+  "workflowRunNumber": 1,
+  "sourceCommitTested": "727eb56865139dbe15876f6826255d98622584fe",
+  "event": "workflow_dispatch",
+  "conclusion": "success",
+  "jobId": 160741363985,
+  "jobStartedAt": "2026-12-26T18:17:46Z",
+  "jobCompletedAt": "2026-12-26T18:18:01Z",
+  "measuredJobDurationSeconds": 15,
+  "runnerProcessSeconds": 11.041,
+  "actualBilledMinutes": null,
+  "externalSiteAuthVerified": true,
+  "sourceRequestCount": 1,
+  "source": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+  "collectorJobId": "023da18b-934e-4be2-8ec0-000fa3e140ef",
+  "retrievedAt": "2026-12-26T18:17:52.024525+00:00",
+  "observations": 69,
+  "inserted": 0,
+  "duplicates": 69,
+  "missing": 3,
+  "readbackVerified": true,
+  "sourceSha256": "2ed9c58553fdcd6e9ade3fb0001ba4c69023e9c1d7712faeca2725f9c07ceca7",
+  "reportMode": "cached-no-observation-change",
+  "reports": [
+    {
+      "id": "7c09add4-8918-4000-aa3b-353077bef52b",
+      "language": "ar",
+      "readbackVerified": true
+    },
+    {
+      "id": "a4b586a3-d9b1-4161-a3a8-fe6730ee624c",
+      "language": "en",
+      "readbackVerified": true
+    }
+  ],
+  "llmCallsInCollector": 0,
+  "existingChatGPTAutomationModified": false,
+  "variablesAdministration": "HTTP403 Resource not accessible by integration",
+  "scheduleAcceptance": "No actual scheduled execution yet. One manual test only. Cron requires owner admission budget expansion from4/1 to24/6.",
+  "scheduleWindowMuscat": {
+    "first": "2026-12-27T07:00:00+04:00",
+    "last": "2026-12-31T07:00:00+04:00",
+    "primarySlots": 5,
+    "secondarySlots": 0,
+    "secondaryReason": "No new verified future event clock available in this activation batch; no announcement time invented."
+  },
+  "conservativePlanReservationMinutes": 24,
+  "siteRedeployed": false,
+  "ownerPortfolioAccessed": false,
+  "paidResourceCreated": false
+}
