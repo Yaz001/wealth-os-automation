@@ -13,7 +13,7 @@ class Tests(unittest.TestCase):
   for patch in [{'WEALTH_RESERVED_FREE_MINUTES':'0'},{'WEALTH_BUDGET_MONTH':'2027-01'},{'GITHUB_RUN_ATTEMPT':'2'},{'GITHUB_REPOSITORY':'other/repo'},{'WEALTH_RUN_NUMBER_CEILING':'100'}]:
    with self.assertRaises(ValueError):p.budget({**env,**patch},dt.datetime(2026,12,10))
  def test_bounded_workflow_and_least_privilege(self):
-  s=(ROOT/'.github/workflows/wealth-os.yml').read_text();self.assertIn("cron: '0 3 27-31 12 *'",s);self.assertEqual(s.count('cron:'),1);self.assertIn('workflow_dispatch:',s);self.assertIn("vars.WEALTH_RUN_NUMBER_CEILING || '0'",s);self.assertIn('timeout-minutes: 3',s);self.assertNotIn('pull_request',s);self.assertIn('contents: read',s);self.assertIn('actions: read',s);self.assertNotIn('write',s);self.assertNotIn('id-token',s)
+  s=(ROOT/'.github/workflows/wealth-os.yml').read_text();self.assertIn("cron: '13 3 27-31 12 *'",s);self.assertEqual(s.count('cron:'),1);self.assertIn('workflow_dispatch:',s);self.assertIn("vars.WEALTH_RUN_NUMBER_CEILING || '0'",s);self.assertIn('timeout-minutes: 3',s);self.assertNotIn('pull_request',s);self.assertIn('contents: read',s);self.assertIn('actions: read',s);self.assertNotIn('write',s);self.assertNotIn('id-token',s)
  def test_wrapper_success_and_secret_destination_isolation(self):
   p=module('run');calls=[];now=dt.datetime.now(dt.timezone.utc)
   env={'GITHUB_REPOSITORY':p.REPO,'GITHUB_REF':'refs/heads/main','GITHUB_RUN_ATTEMPT':'1','GITHUB_RUN_ID':'fixture','GITHUB_RUN_NUMBER':'1','WEALTH_BUDGET_MONTH':now.strftime('%Y-%m'),'WEALTH_RESERVED_FREE_MINUTES':'4','WEALTH_RUN_NUMBER_START':'1','WEALTH_RUN_NUMBER_CEILING':'1','WEALTH_SITE_SERVICE_TOKEN':'fixture-site-secret','GITHUB_TOKEN':'fixture-github-secret'}
