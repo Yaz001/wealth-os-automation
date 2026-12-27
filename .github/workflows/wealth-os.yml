@@ -5,7 +5,9 @@ name: WEALTH OS public-data collection
 on:
   workflow_dispatch:
   schedule:
-    - cron: '13 3 27-31 12 *'
+    - cron: '13 3 28-31 12 *'
+    # One replacement for the missed27December slot; no extra daily run/quota.
+    - cron: '49 6 27 12 *'
 permissions:
   contents: read
   actions: read
