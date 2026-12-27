@@ -1,0 +1,45 @@
+{
+  "observedAt": "2026-12-27 06:59:17 UTC",
+  "workflowId": 448704235,
+  "repository": "Yaz001/wealth-os-automation",
+  "recoveryCommit": "1e6b58855379fd7dec7e756316858e8efd5ab725",
+  "regressionCommit": "9efb2e96f84c47191807ae3a5cc5f8d037dc8333",
+  "recoveryTargetUTC": "2026-12-27T06:49:00.000Z",
+  "recoveryTargetMuscat": "2026-12-27T10:49:00+04:00",
+  "recoveryCron": "49 6 27 12 *",
+  "remainingDailyCron": "13 3 28-31 12 *",
+  "workflowActiveVerified": true,
+  "totalWorkflowRuns": 1,
+  "scheduledRunsObserved": 0,
+  "lastRuns": [
+    {
+      "id": 51988597605,
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-26T18:17:39Z",
+      "run_number": 1,
+      "head_sha": "727eb56865139dbe15876f6826255d98622584fe"
+    }
+  ],
+  "minimumDelayWindowSeconds": 617,
+  "rootCause": "Unverified; no scheduled run record exists through the observation cutoff. Longer delivery delay remains possible.",
+  "sameDayRecoveryResult": "Pending scheduler delivery; no business execution or provider request claimed.",
+  "guards": {
+    "plannedSlots": 5,
+    "totalIncludingPriorManual": 6,
+    "conservativeReservedMinutes": 24,
+    "minimumSourceGapHours": 12.518882222222222,
+    "withinExistingSixRunCeiling": true,
+    "withinExisting24MinuteReservation": true,
+    "sixHourCooldownPreserved": true
+  },
+  "permissionsAndJobSectionUnchanged": true,
+  "pythonTestsExecuted": false,
+  "pythonBoundary": "Selected Cloud environment unavailable",
+  "manualRunRepeated": false,
+  "credentialsRotated": false,
+  "siteRedeployed": false,
+  "paidResourceCreated": false,
+  "chatgptAutomationActivated": false
+}

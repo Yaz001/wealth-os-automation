@@ -28,7 +28,7 @@ The owner confirmed GitHub Free/included compute, $0additional spending and Usag
 
 ## Finite schedule and admission confirmation
 
-The existing workflow now contains five morning slots for **27–31December2026 at07:13Asia/Muscat(03:13UTC)**, following manual acceptance. GitHub cron is best-effort. No secondary slot is installed without a verified significant-event time; none was newly verified in this batch. No announcement clock is invented.
+The existing workflow contains four regular morning slots for **28–31December2026 at07:13Asia/Muscat(03:13UTC)** and one bounded replacement for the missed27December slot at **10:49Asia/Muscat(06:49UTC)**. The planned total remains five scheduled slots plus the prior manual test, within the same6-run/24-minute ceiling. GitHub cron is best-effort. No secondary slot is installed without a verified significant-event time; none was newly verified in this batch. No announcement clock is invented.
 
 The manual test used the one-run values below. The owner subsequently confirmed the finite-plan values were saved. These are owner-confirmed, not a new Variables API readback; connector administration remains403. Source does not override these settings:
 
@@ -60,3 +60,14 @@ Checked at about06:35UTC(10:35Asia/Muscat), using read-only GitHub APIs:
 - In-memory static checks verify the UTC/Muscat conversion, cutover after today's slot, next future slot, preserved workflow guards and corrected test literal. **Python tests were not executed in this investigation:** the selected Cloud environment reports failed executor configuration. Previous Python passes are not represented as a fresh run.
 
 Next verification: inspect the first genuine `event=schedule` run after28December07:13Muscat (allow GitHub scheduling delay). Only then verify job admission, actual quota use, acquisition, persisted-value readback and bilingual reports. Do not mark unattended operation resolved solely because this configuration is valid. If a second due slot also produces no run, retain this evidence and escalate the scheduler-delivery issue through GitHub support; do not silently add polling/duplicates or rerun the successful manual test. Keep the existing $0additional-spending block, month guard and finite run ceiling unchanged.
+
+
+## Same-day recovery attempt — 2026-12-27,06:59UTC
+
+Owner explicitly requested an immediate correction rather than waiting for the next morning. Updated the existing workflow in commit `1e6b58855379fd7dec7e756316858e8efd5ab725`: replace the elapsed27December morning slot with one near-future `49 6 27 12 *` slot(06:49UTC/10:49Muscat), leaving four regular `13 3 28-31 12 *` slots. No duplicate workflow, additional planned daily collection, manual dispatch or quota increase. Aligned the existing regression assertion in `9efb2e96f84c47191807ae3a5cc5f8d037dc8333`.
+
+Monitored the actual run history within this assistant session before and after the catch-up time, including different query filters. At **2026-12-27 06:59:17 UTC**, more than10minutes after the replacement slot, the complete history still contains **only manual run51988597605**: no scheduled, skipped, failed or queued run exists in the returned history. This is an observed delivery delay/absence up to that timestamp, **not proof that GitHub will never deliver it later**. No source request, persistence or new report is claimed from this attempt. There is still no scheduled job failure log to diagnose.
+
+The workflow is active and the new cron was read back fromGitHub. Static checks verify one workflow, five total planned scheduled slots, six including the manual test,24reserved minutes, minimum source gap12.5189hours(above the6hour cooldown), and byte-for-byte preservation of the job/permissions/concurrency/timeout section. Python execution is unavailable because the selected Cloud executor is unavailable; no fresh Python suite pass is claimed. No credentials regenerated/read/printed, no Site deployment, budget/billing change or native ChatGPT task activation.
+
+**Status remains awaiting genuine scheduler delivery**, not resolved unattended operation. The failure boundary is before a run record is created; the precise platform cause is not exposed by available repository APIs. No matching incident-specific proof was identified on the official GitHub status feed. Do not claim generic load as the proven cause. If no genuine event arrives, the remaining diagnostic is GitHub scheduler-side support/telemetry, not weakening financial/auth/quota controls or adding repeated test schedules. Keep the one past replacement slot bounded; review/remove it after outcome review. Do not add another catch-up slot or repeat the successful manual test to manufacture evidence.
