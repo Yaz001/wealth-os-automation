@@ -1,11 +1,11 @@
 name: WEALTH OS public-data collection
 # Manual run51988597605 passed acquisition, persistence/readback and bilingual reports.
-# Bounded plan:27–31December2026 at07:00Asia/Muscat; admission still requires owner budget settings.
+# Bounded plan:27–31December2026 at07:13Asia/Muscat; admission still requires owner budget settings.
 # Cron has no year field: keep finite run ceiling and review/remove after this window.
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 3 27-31 12 *'
+    - cron: '13 3 27-31 12 *'
 permissions:
   contents: read
   actions: read
